@@ -678,21 +678,33 @@ const SW_AUTHOR = {
     head: 'About the author',
     intro: 'The Slow War was created by Tatsuya Mori. Follow along, and read the proposals for what we can do about it.',
     links: [['X', '@ttmori', 'https://x.com/ttmori'], ['Substack', 'ttmori.substack.com', 'https://substack.com/@ttmori']],
-    propH: 'Proposals for a way out',
+    propH: 'A concrete plan for a way out',
     props: [
-      ['Summary', 'A Call for Global Cooperation Toward “Civilization System Redesign” Based on Planetary Boundaries and the Rights of Future Generations', 'https://ttmori.substack.com/p/a-call-for-global-cooperation-toward-67b'],
-      ['Full proposal', 'Survival Redesign: A Blueprint for Capitalism 2.0 and Global Democracy', 'https://ttmori.substack.com/p/survival-redesign-a-blueprint-for'],
+      ['On one page', 'Rewrite the Rules — so that cutting emissions pays', 'https://tamorist.github.io/rewrite/'],
+      ['The full proposal', 'Steering Within Limits — Planetary OS, the Youth GCC and the Global Citizen Will Platform', 'https://tamorist.github.io/steering/'],
+    ],
+    basisH: 'The thinking behind the proposal',
+    basisN: 'The principles and big picture the plan grew from. For the current design and figures, see the proposal site.',
+    basis: [
+      ['Principles and a call to act', 'https://ttmori.substack.com/p/a-call-for-global-cooperation-toward-67b'],
+      ['The big picture: Survival Redesign', 'https://ttmori.substack.com/p/survival-redesign-a-blueprint-for'],
     ],
     other: ['日本語の記事は note で', 'https://note.com/ttmori'],
   },
   ja: {
     head: '作者について',
-    intro: 'このサイトは ClimateWatchMan（Tatsuya Mori）が制作しました。発信のフォローと、解決に向けた提案記事もぜひご覧ください。',
+    intro: 'このサイトは ClimateWatchMan（Tatsuya Mori）が制作しました。発信のフォローと、解決に向けた提案もぜひご覧ください。',
     links: [['X', '@ttmori', 'https://x.com/ttmori'], ['note', 'note.com/ttmori', 'https://note.com/ttmori']],
-    propH: '解決に向けた提案',
+    propH: '解決の具体策',
     props: [
-      ['概要', '地球の物理的限界と未来世代の権利に基づく「文明システム再設計」に向けたグローバル協力の呼びかけ', 'https://note.com/ttmori/n/n7d35de117943'],
-      ['詳細', '生存のための再設計：資本主義2.0とグローバル・デモクラシーへの青写真', 'https://note.com/ttmori/n/ne11e0dcd5e8a'],
+      ['1ページで知る', 'ルールを書き換える ― 減らすほど、得をする世界へ', 'https://tamorist.github.io/rewrite/?lang=ja'],
+      ['提案の本体', '限界の内側で、舵を取る ― Planetary OS・Youth GCC・Global Citizen Will Platform', 'https://tamorist.github.io/steering/ja/'],
+    ],
+    basisH: '提案の土台にある考え方',
+    basisN: '具体策のもとになった基本原理と構想です。具体的な設計と数値は、提案サイトの最新版をご覧ください。',
+    basis: [
+      ['原理と呼びかけ：「文明システム再設計」に向けたグローバル協力の呼びかけ', 'https://note.com/ttmori/n/n7d35de117943'],
+      ['全体構想：生存のための再設計 ― 資本主義2.0とグローバル・デモクラシーへの青写真', 'https://note.com/ttmori/n/ne11e0dcd5e8a'],
     ],
     other: ['English articles on Substack', 'https://substack.com/@ttmori'],
   },
@@ -705,6 +717,8 @@ function swAuthor(container, lang) {
     <div class="sw-a-me"><h3>${a.head}</h3><b class="sw-a-name">${SW_AUTHOR.name}</b><p>${a.intro}</p>
       <div class="sw-a-links">${a.links.map(([k, v, u]) => `<a class="sw-a-btn" href="${u}" ${ext}><span>${k}</span>${v}</a>`).join('')}</div></div>
     <div class="sw-a-props"><h4>${a.propH}</h4>${a.props.map(([tag, t, u]) => `<a class="sw-a-prop" href="${u}" ${ext}><span class="sw-a-tag">${tag}</span>${esc(t)}<i>→</i></a>`).join('')}
+      <h4 class="sw-a-bh">${a.basisH}</h4><p class="sw-a-bn">${a.basisN}</p>
+      <ul class="sw-a-basis">${a.basis.map(([t, u]) => `<li><a href="${u}" ${ext}>${esc(t)} ↗</a></li>`).join('')}</ul>
       <a class="sw-a-other" href="${a.other[1]}" ${ext}>${a.other[0]} →</a></div>
   </div>`;
 }
@@ -726,6 +740,11 @@ function swAuthor(container, lang) {
 .sw-a-prop:hover { border-color: #e5483b; background: rgba(229,72,59,.06); }
 .sw-a-prop i { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-style: normal; color: #e5483b; font-weight: 800; }
 .sw-a-tag { display: block; font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #e5483b; margin-bottom: 2px; }
+.sw-a-bh { font-size: 13px !important; margin: 14px 0 2px !important; }
+.sw-a-bn { font-size: 12.5px !important; margin: 0 0 4px !important; }
+.sw-a-basis { margin: 0 0 8px; padding-left: 18px; font-size: 13px; line-height: 1.6; }
+.sw-a-basis li { margin: 3px 0; }
+.sw-a-basis a { color: inherit; }
 .sw-a-other { display: inline-block; font-size: 12.5px; color: inherit; opacity: .75; margin-top: 2px; }`;
   const st = document.createElement('style');
   st.textContent = css;
